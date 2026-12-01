@@ -28,7 +28,9 @@ groups:
 func TestRelayCheckLimits(t *testing.T) {
 	e := NewEnv(t)
 	priv := A(t, "operator").PrivHex
-	base := func() string { return "store: " + t.TempDir() + "/notes.db\nnip11:\n  privkey: " + priv + "\n" }
+	base := func() string {
+		return "store: " + t.TempDir() + "/notes.db\nnip11:\n  privkey: " + priv + "\n  url: wss://relay.example.com\n"
+	}
 
 	type checked struct {
 		OK       bool     `json:"ok"`
@@ -54,7 +56,7 @@ func TestRelayCheckLimits(t *testing.T) {
 	})
 
 	t.Run("an auth_required relay does not", func(t *testing.T) {
-		path := e.WriteFile("auth.yaml", base()+"  url: wss://relay.example.com\n  limitation:\n    auth_required: true\n")
+		path := e.WriteFile("auth.yaml", base()+"  limitation:\n    auth_required: true\n")
 		res := e.MustOK(t, "relay", "--config", path, "--check", "--json")
 		var got checked
 		res.JSON(t, &got)
@@ -84,7 +86,7 @@ func TestRelayCheckLimits(t *testing.T) {
 	})
 
 	t.Run("a per-pubkey limit that never applies warns", func(t *testing.T) {
-		path := e.WriteFile("unused.yaml", base()+`  url: wss://relay.example.com
+		path := e.WriteFile("unused.yaml", base()+`
 blossom:
   enabled: true
 limits:
@@ -120,7 +122,7 @@ limits:
 
 	t.Run("a role-task warning is listed and logged once", func(t *testing.T) {
 		const unlisted = "membership.members.can does not list blossom.download although blossom.membersOnly.download is on"
-		path := e.WriteFile("role-tasks.yaml", base()+`  url: wss://relay.example.com
+		path := e.WriteFile("role-tasks.yaml", base()+`
   limitation:
     auth_required: true
 membership:

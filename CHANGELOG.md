@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- Fixes `ncli relay` running without `nip11.url` with no sign that NIP-42 AUTH then fails for every client: it now warns at startup and in `ncli relay --check` (listed in `--check --json`'s `warnings`) that recipient-only kinds (gift wraps by default, so NIP-17 DMs and Cash Pocket), private NIP-29 groups, NIP-70 protected events (including NIP-43 joins) and NIP-43 invite requests do not work, and how to fix it. Not warned when `recipientOnlyKinds: []` and neither membership nor a `groups` block is configured. `examples/relay/minimal.yaml` notes the key.
+
 ## [0.8.0-rc.54]
 
 ### Added

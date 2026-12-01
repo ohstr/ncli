@@ -7,6 +7,10 @@ nip11:
   name: ncli-dev-relay
   pubkey: 9b14dff44fb8d74e2b90d5ae1501b935e073a5245749458a3e261021646f4e11
   contact: admin@example.com
+  # url: the address clients dial (e.g. ws://localhost:5500). NIP-42 AUTH is
+  # checked against it, so without it gift wraps (NIP-17 DMs), private
+  # groups and NIP-70 protected events are unreadable; the relay warns.
+  # url: ws://localhost:5500
 
 store: ./data/db/notes.db
 logdir: ./data/logs

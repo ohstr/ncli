@@ -1,6 +1,6 @@
 module github.com/ohstr/ncli
 
-go 1.26.10
+go 1.26.11
 
 require (
 	github.com/btcsuite/btcd/btcec/v2 v2.3.4
@@ -9,7 +9,7 @@ require (
 	github.com/fsnotify/fsnotify v1.9.0
 	github.com/gdamore/tcell/v2 v2.7.1
 	github.com/google/uuid v1.6.0
-	github.com/gorilla/websocket v1.5.3
+	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
 	github.com/meilisearch/meilisearch-go v0.36.1
 	github.com/rivo/tview v0.0.0-20240524063012-037df494fb76
 	github.com/rs/zerolog v1.34.0
@@ -101,7 +101,7 @@ require (
 	github.com/ebitengine/oto/v3 v3.3.3
 	github.com/go-viper/mapstructure/v2 v2.5.0
 	github.com/minio/minio-go/v7 v7.4.1
-	github.com/ohstr/nmilat v0.5.0-rc.54
+	github.com/ohstr/nmilat v0.5.0-rc.55
 	github.com/pion/opus v0.1.0
 	github.com/pion/rtcp v1.2.18
 	github.com/pion/rtp v1.10.5

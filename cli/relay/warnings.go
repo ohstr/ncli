@@ -2,7 +2,10 @@ package relay
 
 import (
 	"errors"
+	"fmt"
 	"net/netip"
+	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/rs/zerolog/log"
@@ -23,7 +26,52 @@ func (c *RelayConfig) configWarnings() []string {
 	if c.loopbackProxyUncounted() {
 		warnings = append(warnings, loopbackProxyWarning)
 	}
+	if w := c.noURLAuthWarning(); w != "" {
+		warnings = append(warnings, w)
+	}
 	return warnings
+}
+
+// noURLAuthWarning is the warning for a relay with no nip11.url, or "" when
+// none is due. NIP-42 AUTH checks a client's "relay" tag against nip11.url,
+// so without one every AUTH fails and whatever is served only to an
+// authenticated reader is served to no one. auth_required and huddles
+// already refuse to start without a URL; this covers what still runs.
+//
+// It is due whenever nip11.url is empty: NIP-70 protected publishes (incl.
+// NIP-43 joins) and NIP-43 invite requests need AUTH whatever else is
+// configured, and recipient-only kinds (the default, [1059]) are named when on.
+func (c *RelayConfig) noURLAuthWarning() string {
+	if c.Nip11.URL != "" {
+		return ""
+	}
+	// Always: NIP-70 protected publishes (incl. NIP-43 joins) and NIP-43 invite requests need AUTH
+	// whatever else is configured, so an empty url is never harmless.
+	kinds := c.recipientOnlyKinds()
+	var b strings.Builder
+	b.WriteString("nip11.url is not set, so every NIP-42 AUTH fails (a client's relay tag is checked against nip11.url): ")
+	if len(kinds) > 0 {
+		fmt.Fprintf(&b, "recipient-only kinds %s", formatKinds(kinds))
+		if slices.Contains(kinds, 1059) {
+			b.WriteString(" (NIP-59 gift wraps: NIP-17 DMs, Cash Pocket)")
+		}
+		b.WriteString(" are unreadable even by their recipient, and ")
+	}
+	b.WriteString("private NIP-29 groups, NIP-70 protected events (including NIP-43 joins) and NIP-43 invite requests do not work. ")
+	b.WriteString("Set nip11.url to the URL clients dial (e.g. wss://relay.example.com)")
+	if len(kinds) > 0 {
+		b.WriteString(", or set recipientOnlyKinds: [] to serve gift wraps to anyone")
+	}
+	return b.String()
+}
+
+// formatKinds writes kinds as [1059, 4].
+func formatKinds(kinds []int) string {
+	parts := make([]string, len(kinds))
+	for i, k := range kinds {
+		parts[i] = strconv.Itoa(k)
+	}
+	return "[" + strings.Join(parts, ", ") + "]"
 }
 
 // logConfigWarnings logs each of c's warnings once and returns them.

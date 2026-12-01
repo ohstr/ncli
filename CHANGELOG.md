@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.8.0-rc.55]
+
+### Changed
+
+- Bumps `github.com/ohstr/nmilat` to `v0.5.0-rc.55`: relay URLs in NIP-42 AUTH match by host, port and path, and messages a relay sends are size-limited. ([#262](https://github.com/ohstr/ncli/pull/262))
+
+### Fixed
+
+- Fixes `ncli relay` giving no sign that NIP-42 AUTH fails for every client when `nip11.url` is not set: it now warns at startup and in `ncli relay --check`. The warning names what stops working (gift wraps, private groups, protected events, invites) and how to fix it. ([#262](https://github.com/ohstr/ncli/pull/262))
+
+### Security
+
+- Builds with Go 1.26.11 (GO-2026-6859) and a gorilla/websocket with random mask keys (GO-2026-6278). ([#262](https://github.com/ohstr/ncli/pull/262))
+
 ## [0.8.0-rc.54]
 
 ### Added

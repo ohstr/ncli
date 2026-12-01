@@ -285,7 +285,7 @@ func decryptNcryptsec(s, password string) (string, error) {
 		return "", err
 	}
 	if len(b) == 90 {
-		return nip49.Decrypt(s, password)
+		return nip49.Decrypt(s, password) //nolint:staticcheck // also opens keys saved in the pre-NIP-49 layout
 	}
 
 	// Spec form: NFKC password, key_security byte as associated data.

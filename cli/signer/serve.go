@@ -268,7 +268,7 @@ func loadKeyFile(cmd *cobra.Command, path, password string) (string, []string, e
 	if password == "" {
 		return "", nil, common.UsageError(cmd, errors.New("ncryptsec password required: --password-file or NCLI_VAULT_PASSWORD"))
 	}
-	priv, err := nip49.Decrypt(key, password)
+	priv, err := nip49.Decrypt(key, password) //nolint:staticcheck // also opens keys saved in the pre-NIP-49 layout
 	if err != nil {
 		return "", nil, common.AuthError(cmd, fmt.Errorf("decrypting %s: %w", path, err))
 	}

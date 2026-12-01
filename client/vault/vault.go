@@ -117,7 +117,7 @@ func Unlock(password string) (string, error) {
 		return "", errors.New("no vault identity yet; save an identity with `ncli id` to create one")
 	}
 
-	privHex, err := nip49.Decrypt(p.VaultIdentity.EncryptedNsec, password)
+	privHex, err := nip49.Decrypt(p.VaultIdentity.EncryptedNsec, password) //nolint:staticcheck // also opens vaults saved in the pre-NIP-49 layout
 	if err != nil {
 		return "", err // "decryption failed (bad password?)" -- already AEAD-authenticated
 	}

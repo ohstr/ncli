@@ -1,5 +1,88 @@
 # Changelog
 
+## [0.8.0]
+
+A message, group, form and event toolkit, a policy signer, and a relay with groups, media, moderation, metrics and a dashboard. Relay operators: back up the store and read the breaking changes below before upgrading.
+
+### Added
+
+#### Commands
+
+- Adds `ncli event`: `verify`, `get`, `show`, `thread`, `diff`, `seen` and `rebroadcast` work on any event, and `new`, `id`, `validate`, `encode`, `wrap`, `unwrap`, `react`, `reply`, `post`, `repost` and `delete` build and send your own. ([#144](https://github.com/ohstr/ncli/pull/144), [#199](https://github.com/ohstr/ncli/pull/199))
+- Adds `ncli dm`: `send`, `read`, `react` and `unreact` for NIP-17 private messages, plus `prove` and `verify` to show a third party one message without a key that opens any other. `read` opens only messages from `--from` senders. ([#199](https://github.com/ohstr/ncli/pull/199), [#209](https://github.com/ohstr/ncli/pull/209))
+- Adds `ncli groups` for NIP-29 groups and subgroups: create, edit, join, invite, manage members and pins, and `send`, `read` or `feed` messages. ([#94](https://github.com/ohstr/ncli/pull/94), [#103](https://github.com/ohstr/ncli/pull/103), [#104](https://github.com/ohstr/ncli/pull/104), [#108](https://github.com/ohstr/ncli/pull/108), [#199](https://github.com/ohstr/ncli/pull/199))
+- Adds `ncli form` for NIP-PF forms: questions with recommended options, sent privately, to a group or publicly, then answered and closed with a result. ([#218](https://github.com/ohstr/ncli/pull/218), [#227](https://github.com/ohstr/ncli/pull/227))
+- Adds `ncli space` for NIP-53 meeting spaces, with chat and a live roster in `space join`, and `ncli huddle list` for a relay's live rooms. Hearing the call needs a build with `-tags huddleaudio`. ([#66](https://github.com/ohstr/ncli/pull/66), [#76](https://github.com/ohstr/ncli/pull/76), [#87](https://github.com/ohstr/ncli/pull/87), [#93](https://github.com/ohstr/ncli/pull/93), [#119](https://github.com/ohstr/ncli/pull/119))
+- Adds `ncli signer serve`, a local signer on a unix socket that signs only what its policy allows, with `signer check` and `signer status`. ([#128](https://github.com/ohstr/ncli/pull/128), [#199](https://github.com/ohstr/ncli/pull/199), [#208](https://github.com/ohstr/ncli/pull/208), [#212](https://github.com/ohstr/ncli/pull/212))
+- Adds `--signer` to `id sign`, `publish`, `nip98` and the `event`, `dm`, `groups` and `form` commands that sign, so the key can stay in `ncli signer serve` or a NIP-46 bunker. ([#128](https://github.com/ohstr/ncli/pull/128), [#139](https://github.com/ohstr/ncli/pull/139), [#199](https://github.com/ohstr/ncli/pull/199), [#211](https://github.com/ohstr/ncli/pull/211), [#218](https://github.com/ohstr/ncli/pull/218))
+- Adds NIP-42 login to relays that require it: `--auth-identity` on `find` and `dump`, `--auth-signer` on `publish` and `apply`. A refused login exits 7 with a `reason`. ([#100](https://github.com/ohstr/ncli/pull/100), [#139](https://github.com/ohstr/ncli/pull/139))
+- Adds `find --follow`, which prints each new event as a JSON line and reconnects; `--state` resumes after a restart without gaps or repeats. ([#199](https://github.com/ohstr/ncli/pull/199), [#216](https://github.com/ohstr/ncli/pull/216))
+- Adds `profile set`, `profile relays set`, `profile follow`/`unfollow` and `profile mute`/`unmute`, which change only what you name in your current version. ([#199](https://github.com/ohstr/ncli/pull/199))
+- Adds `ncli id import`, `id relabel` and `id rm` for vault identities. ([#124](https://github.com/ohstr/ncli/pull/124))
+- Adds NIP-OA owner attestations: `id attest` signs one, `--auth` attaches it to events, and `dm`, `groups` and `form` output shows who attested a sender (`--trust-owners`). ([#208](https://github.com/ohstr/ncli/pull/208), [#218](https://github.com/ohstr/ncli/pull/218), [#219](https://github.com/ohstr/ncli/pull/219))
+- Adds `ncli nip98 <url> <method>`, which prints a signed NIP-98 `Authorization` header. ([#211](https://github.com/ohstr/ncli/pull/211))
+- Adds `ncli skills list|show|install`, the agent skills that match your ncli version; `install` needs `--dir`. ([#126](https://github.com/ohstr/ncli/pull/126), [#141](https://github.com/ohstr/ncli/pull/141))
+- Adds background use of `ncli bunker` without a terminal, with `bunker pending list|approve|reject` and `bunker sessions set-grant`. ([#119](https://github.com/ohstr/ncli/pull/119))
+- Accepts an npub, nprofile, NIP-05 address or vault label wherever a person is named, such as `--authors`, `--tag p=` and `relay members`. ([#199](https://github.com/ohstr/ncli/pull/199))
+- Adds `-e -` to `id sign` and `publish` and `-o -` to `id sign` for use in pipes, and `-S` as short for `--since`. ([#144](https://github.com/ohstr/ncli/pull/144), [#199](https://github.com/ohstr/ncli/pull/199))
+
+#### Relay
+
+- Adds NIP-29 group hosting, with roles, extra admins, a moderation log, pending joins and seat notices set under `groups:`. ([#96](https://github.com/ohstr/ncli/pull/96), [#145](https://github.com/ohstr/ncli/pull/145), [#148](https://github.com/ohstr/ncli/pull/148), [#224](https://github.com/ohstr/ncli/pull/224), [#243](https://github.com/ohstr/ncli/pull/243))
+- Adds NIP-86 management (`nip86:`): ban pubkeys and events, allow or disallow kinds, block IPs, edit the relay's name, description and icon, and manage members and roles. `nip86.admins` lets keys other than the relay's own do it. ([#85](https://github.com/ohstr/ncli/pull/85), [#146](https://github.com/ohstr/ncli/pull/146))
+- Adds member roles that carry tasks (`membership.roles`), such as inviting, banning, uploading or creating groups. ([#243](https://github.com/ohstr/ncli/pull/243))
+- Adds `relay invites get`, `relay invites create --expires-at` and `--no-expiry`, bounded by `membership.inviteMaxTTL` (30 days by default) and `inviteAllowNoExpiry`. ([#221](https://github.com/ohstr/ncli/pull/221))
+- Adds rate limits per pubkey and per IP (`limits:`), off until set; a public relay without them logs a warning. Behind a reverse proxy, list it in `limits.trustedProxies` or all clients share one limit. ([#241](https://github.com/ohstr/ncli/pull/241), [#245](https://github.com/ohstr/ncli/pull/245), [#251](https://github.com/ohstr/ncli/pull/251))
+- Adds an admin listener (`admin:`, `127.0.0.1:<port+1>` by default) for `relay status`, `relay index`, `relay jobs` and Prometheus metrics behind `relay metrics token add`. It refuses to start off loopback without TLS. ([#154](https://github.com/ohstr/ncli/pull/154), [#155](https://github.com/ohstr/ncli/pull/155), [#158](https://github.com/ohstr/ncli/pull/158))
+- Adds a web dashboard with live charts and index jobs, served by the relay (`admin.dashboard.enabled`) or locally by `ncli relay dashboard`. Sign in with a NIP-07 extension, a secret key or a NIP-46 signer, as the relay's key or one listed in `admin.pubkeys`. ([#156](https://github.com/ohstr/ncli/pull/156), [#160](https://github.com/ohstr/ncli/pull/160), [#162](https://github.com/ohstr/ncli/pull/162), [#178](https://github.com/ohstr/ncli/pull/178), [#181](https://github.com/ohstr/ncli/pull/181))
+- Adds an HTTP bridge (`httpBridge:`) for one-shot requests signed with NIP-98: `POST /query`, `/events` and `/count`. ([#90](https://github.com/ohstr/ncli/pull/90), [#91](https://github.com/ohstr/ncli/pull/91), [#224](https://github.com/ohstr/ncli/pull/224))
+- Adds Blossom media storage on the relay's own origin (`blossom:`), in a directory or any S3-compatible store. ([#224](https://github.com/ohstr/ncli/pull/224), [#243](https://github.com/ohstr/ncli/pull/243), [#244](https://github.com/ohstr/ncli/pull/244), [#246](https://github.com/ohstr/ncli/pull/246))
+- Adds voice, video and screen-share rooms (`huddle:`), over WebSocket for audio and WebRTC for browsers. ([#66](https://github.com/ohstr/ncli/pull/66), [#82](https://github.com/ohstr/ncli/pull/82), [#151](https://github.com/ohstr/ncli/pull/151), [#253](https://github.com/ohstr/ncli/pull/253))
+- Adds NIP-85 profile stats (`cache.profiles.stats`), the relay's own NIP-66 stats (`cache.relay.stats`) and presence (`presence:`). ([#184](https://github.com/ohstr/ncli/pull/184), [#187](https://github.com/ohstr/ncli/pull/187), [#224](https://github.com/ohstr/ncli/pull/224))
+- Adds `relay verify <who>`, which shows a profile's stored NIP-05 and lightning checks, score and stats; `--refresh` checks again now. ([#184](https://github.com/ohstr/ncli/pull/184))
+- Adds `relay --check`, which validates a config without starting and fails on unknown keys; a normal start only warns about them. ([#185](https://github.com/ohstr/ncli/pull/185), [#236](https://github.com/ohstr/ncli/pull/236))
+- Adds a homepage for browsers at the relay's URL, built from its NIP-11, with `nip11.icon` and `nip11.banner`; `homepage: false` turns it off. ([#160](https://github.com/ohstr/ncli/pull/160), [#165](https://github.com/ohstr/ncli/pull/165), [#166](https://github.com/ohstr/ncli/pull/166))
+- Adds `listen` to bind one address instead of every interface, `logs.level`, `logs.file` and `pprofAddr`. ([#131](https://github.com/ohstr/ncli/pull/131), [#168](https://github.com/ohstr/ncli/pull/168), [#237](https://github.com/ohstr/ncli/pull/237))
+- Adds a Helm chart and ready-to-run Compose stacks for personal, public-search and community relays under `deploy/`. ([#224](https://github.com/ohstr/ncli/pull/224), [#235](https://github.com/ohstr/ncli/pull/235), [#249](https://github.com/ohstr/ncli/pull/249))
+
+### Changed
+
+- **Breaking:** Rebuilds the relay store's query indexes on the first start, so limited queries return the newest events. There is no way back: 0.6.0 opens an upgraded store but finds no events in it, so back the store up first. ([#66](https://github.com/ohstr/ncli/pull/66))
+- **Breaking:** Regroups the relay's `cache:` block: `topZapped` is now `zaps`, `search` is `profiles.search`, and the top-level `verificationWorkers` is `cache.profiles.checks.workers`. An old key in the config stops the relay at startup and names the new one, but an old variable such as `NCLI_CACHE_SEARCH_KEY` is ignored silently, so rename those yourself. ([#184](https://github.com/ohstr/ncli/pull/184), [#187](https://github.com/ohstr/ncli/pull/187), [#193](https://github.com/ohstr/ncli/pull/193), [#197](https://github.com/ohstr/ncli/pull/197))
+- **Breaking:** Serves gift wraps (kind 1059) only to their recipient, logged in with NIP-42. Set `nip11.url`, without which no login works, or `recipientOnlyKinds: []` to serve them to anyone as before. ([#224](https://github.com/ohstr/ncli/pull/224), [#262](https://github.com/ohstr/ncli/pull/262))
+- **Breaking:** Gives an invite code (REQ kind 28935) only to admins, roles allowed `createclaim`, and members when `membership.memberClaims` is on; before, anyone who could read got one. `memberClaims` is off by default when `membership_required` is set, on otherwise. ([#221](https://github.com/ohstr/ncli/pull/221), [#234](https://github.com/ohstr/ncli/pull/234), [#243](https://github.com/ohstr/ncli/pull/243))
+- **Breaking:** Removes `relay stats`, `relay reindex` and `relay clear` and their HTTP routes; use `relay status`, `relay index rebuild` and `relay index drop`. `drop` takes only an index whose feature is off. ([#155](https://github.com/ohstr/ncli/pull/155), [#193](https://github.com/ohstr/ncli/pull/193))
+- **Breaking:** Replaces the `top-zapped` cache query and its `get_top_zapped` alias with `zap-ranking`, which ranks one coin (`sats` or `loki`) over a window the relay offers. Any other cache action, window or coin is refused with `CLOSED`. ([#187](https://github.com/ohstr/ncli/pull/187))
+- **Breaking:** Requires a body hash in requests to the relay's admin API and accepts each only once, so `ncli relay members`, `invites` and `roles` from 0.6.0 can't manage a 0.8.0 relay. Upgrade the CLI along with the relay. ([#85](https://github.com/ohstr/ncli/pull/85), [#117](https://github.com/ohstr/ncli/pull/117))
+- **Breaking:** Moves AltZap events from kinds 5520, 5521 and 5523 to 9520, 9521 and 9523; the relay no longer indexes the old ones. ([#150](https://github.com/ohstr/ncli/pull/150))
+- **Breaking:** Stops `id --save` printing the new private key, also in `--json` (`nsec`, `priv_hex`); add `--reveal` to get it. ([#130](https://github.com/ohstr/ncli/pull/130))
+- **Breaking:** Changes exit codes that hid a failure: `find` and `dump` exit 7 when the relay refuses the read, unsupported `blossom` endpoints exit 8, and bare `ncli` exits 2. ([#103](https://github.com/ohstr/ncli/pull/103), [#117](https://github.com/ohstr/ncli/pull/117), [#244](https://github.com/ohstr/ncli/pull/244), [#250](https://github.com/ohstr/ncli/pull/250))
+- **Breaking:** Asks for approval of every bunker request to sign kinds 0, 3 and 5 (profile, contacts, deletion), even when a saved grant names the kind. ([#204](https://github.com/ohstr/ncli/pull/204))
+- **Breaking:** Refuses `circlehub1` strings without a Hub signature in `ncli decode`; ask the Hub for a new one. ([#200](https://github.com/ohstr/ncli/pull/200))
+- **Breaking:** Writes `nrelay.log` as JSON lines, and logs each connection only at `logs.level: debug`. ([#168](https://github.com/ohstr/ncli/pull/168))
+- **Breaking:** Moves `build/relay/` to `deploy/` and renames the files in `examples/relay/` by scenario; update paths that point at them. ([#114](https://github.com/ohstr/ncli/pull/114), [#224](https://github.com/ohstr/ncli/pull/224))
+- **Breaking:** Adds a signer argument to the Go functions `client.Find`, `client.DumpFromTargets` and `client.PublishToTargets`; pass `nil` to keep the old behaviour. ([#139](https://github.com/ohstr/ncli/pull/139))
+- Keeps the zap and profile indexes up to date by itself, as background jobs, and only while their feature is on. Profile search is rebuilt once after upgrading; Meilisearch 1.55 or later is recommended. ([#191](https://github.com/ohstr/ncli/pull/191), [#193](https://github.com/ohstr/ncli/pull/193), [#195](https://github.com/ohstr/ncli/pull/195), [#197](https://github.com/ohstr/ncli/pull/197))
+- Counts followers and zaps received in the profile search score, weighted by who sent them. ([#184](https://github.com/ohstr/ncli/pull/184), [#187](https://github.com/ohstr/ncli/pull/187))
+- Answers NIP-45 COUNT exactly for kinds-only filters, and marks a count that hit `max_limit` as `"approximate": true`. ([#187](https://github.com/ohstr/ncli/pull/187))
+- Prints `<`, `>` and `&` as written in `--json` instead of `\u003c`, `\u003e` and `\u0026`. ([#250](https://github.com/ohstr/ncli/pull/250))
+- Escapes control, bidi and look-alike characters from relays and other authors in text output, so remote text can't forge a line; `--json` is unchanged. ([#213](https://github.com/ohstr/ncli/pull/213), [#218](https://github.com/ohstr/ncli/pull/218))
+- Builds with nmilat v0.5.0, Go 1.26.12 and `pion/dtls` v3.1.14, which fix known vulnerabilities in the standard library and in huddle calls. ([#134](https://github.com/ohstr/ncli/pull/134), [#181](https://github.com/ohstr/ncli/pull/181), [#262](https://github.com/ohstr/ncli/pull/262), [#264](https://github.com/ohstr/ncli/pull/264))
+
+### Fixed
+
+- Fixes browsers on any site but localhost being refused (HTTP 403) by `ncli relay`. ([#160](https://github.com/ohstr/ncli/pull/160))
+- Fixes the relay starving reads or leaving events without an OK under heavy load; a request it can't serve within 10s now gets `error: relay busy`. ([#132](https://github.com/ohstr/ncli/pull/132), [#133](https://github.com/ohstr/ncli/pull/133))
+- Fixes `id delegate` tokens failing NIP-26 verification; re-issue the ones you made with 0.6.0. ([#117](https://github.com/ohstr/ncli/pull/117))
+- Fixes `prefs relays clear` wiping all of `prefs.yaml`, including the vault key. ([#117](https://github.com/ohstr/ncli/pull/117))
+- Fixes `blossom upload` tokens that allowed uploading any blob, and tokens with no `server` tag. ([#117](https://github.com/ohstr/ncli/pull/117), [#224](https://github.com/ohstr/ncli/pull/224))
+- Fixes `apply` sync dropping the connection or skipping events when the two sides differ by thousands of events. ([#189](https://github.com/ohstr/ncli/pull/189))
+- Fixes `ncli bunker` pairing with real apps over `nostrconnect://`, and hearing nothing on relays that require NIP-42. ([#84](https://github.com/ohstr/ncli/pull/84), [#137](https://github.com/ohstr/ncli/pull/137))
+- Fixes relay search returning the newest profiles first instead of the best match. ([#175](https://github.com/ohstr/ncli/pull/175))
+- Fixes the relay marking working NIP-05 and lightning addresses as missing after a timeout or a block. ([#184](https://github.com/ohstr/ncli/pull/184))
+- Fixes zap rankings counting invalid, self-paid or duplicate zaps, and adding sats and loki together. ([#184](https://github.com/ohstr/ncli/pull/184), [#187](https://github.com/ohstr/ncli/pull/187))
+- Fixes the vault password prompt failing when an event is piped into the command. ([#206](https://github.com/ohstr/ncli/pull/206))
+
 ## [0.8.0-rc.55]
 
 ### Changed

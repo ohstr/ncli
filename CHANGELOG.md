@@ -67,7 +67,7 @@ A message, group, form and event toolkit, a policy signer, and a relay with grou
 - Answers NIP-45 COUNT exactly for kinds-only filters, and marks a count that hit `max_limit` as `"approximate": true`. ([#187](https://github.com/ohstr/ncli/pull/187))
 - Prints `<`, `>` and `&` as written in `--json` instead of `\u003c`, `\u003e` and `\u0026`. ([#250](https://github.com/ohstr/ncli/pull/250))
 - Escapes control, bidi and look-alike characters from relays and other authors in text output, so remote text can't forge a line; `--json` is unchanged. ([#213](https://github.com/ohstr/ncli/pull/213), [#218](https://github.com/ohstr/ncli/pull/218))
-- Builds with nmilat v0.5.0 and Go 1.26.12, which fixes known standard-library vulnerabilities. ([#134](https://github.com/ohstr/ncli/pull/134), [#181](https://github.com/ohstr/ncli/pull/181), [#262](https://github.com/ohstr/ncli/pull/262))
+- Builds with nmilat v0.5.0 and Go 1.26.12, which fixes known standard-library vulnerabilities. ([#134](https://github.com/ohstr/ncli/pull/134), [#181](https://github.com/ohstr/ncli/pull/181), [#262](https://github.com/ohstr/ncli/pull/262), [#264](https://github.com/ohstr/ncli/pull/264))
 
 ### Fixed
 
